@@ -360,7 +360,7 @@
         <label>
          الاسم الكامل
         </label>
-        <input placeholder="أدخل اسمك بالكامل" required="" type="text"/>
+        <input placeholder="أدخل اسمك بالكامل" required="" type="text" id="input_name"/>
         <i class="fa-regular fa-user fi">
         </i>
        </div>
@@ -368,7 +368,7 @@
         <label>
          البريد الإلكتروني
         </label>
-        <input placeholder="example@mail.com" required="" type="email"/>
+        <input placeholder="example@mail.com" required="" type="email" id="input_email"/>
         <i class="fa-regular fa-envelope fi">
         </i>
        </div>
@@ -377,7 +377,7 @@
          <label>
           كلمة المرور
          </label>
-         <input placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required="" type="password"/>
+         <input placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" id="input_pwd" required="" type="password"/>
          <i class="fa-solid fa-lock fi">
          </i>
         </div>
@@ -385,7 +385,7 @@
          <label>
           تأكيد كلمة المرور
          </label>
-         <input placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required="" type="password"/>
+         <input placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" id="input_insure_pwd" required="" type="password"/>
          <i class="fa-regular fa-circle-question fi">
          </i>
         </div>
@@ -471,7 +471,7 @@
         <label>
          البريد الإلكتروني
         </label>
-        <input placeholder="example@mail.com" required="" type="email"/>
+        <input placeholder="example@mail.com" required="" type="email" id="input_mail"/>
         <i class="fa-regular fa-envelope fi">
         </i>
        </div>
@@ -479,7 +479,7 @@
         <label>
          كلمة المرور
         </label>
-        <input placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required="" type="password"/>
+        <input placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" id="input_log_pwd" required="" type="password"/>
         <i class="fa-solid fa-lock fi">
         </i>
         <i class="fa-regular fa-eye fi eye" onclick="eye(this)">
@@ -582,6 +582,10 @@
        </i>
        الأمان والخصوصية
       </button>
+      <button class="nv" onclick="logout()">
+  <i class="fa-solid fa-right-from-bracket"></i>
+  تسجيل الخروج
+</button>
       <button class="nv" onclick="soon('كيف يعمل MindFit')">
        <i class="fa-regular fa-circle-question">
        </i>
@@ -979,7 +983,7 @@
          <h3>مطابقة الأزواج</h3>
          <p>اختبر ذاكرتك البصرية من خلال العثور على البطاقات المتطابقة في أقل عدد من الحركات.</p>
          <div class="gf">
-          <button class="btn dark sm" onclick="toast('اللعبة قيد التجهيز')">ابدأ الآن</button>
+          <button class="btn dark sm"onclick="show('memory-game'); startMemoryGame()" >ابدأ الآن</button>
           <span><i class="fa-solid fa-clock"></i> 5 دقائق</span>
          </div>
         </div>
@@ -991,7 +995,8 @@
          <h3>اكتشف المختلف</h3>
          <p>ابحث عن الشكل المختلف بين مجموعة من الأشكال المتشابهة لزيادة الانتباه للتفاصيل.</p>
          <div class="gf">
-          <button class="btn dark sm" onclick="toast('اللعبة قيد التجهيز')">ابدأ الآن</button>
+         
+        <button class="btn dark sm" onclick="show('find-different'); startDetectiveGame()">ابدأ الآن</button>
           <span><i class="fa-solid fa-clock"></i> 3 دقائق</span>
          </div>
         </div>
@@ -1003,7 +1008,7 @@
          <h3>تحدي الألوان</h3>
          <p>اختر لون الكلمة المكتوبة بدلاً من قراءة الكلمة نفسها لزيادة مرونة الدماغ.</p>
          <div class="gf">
-          <button class="btn dark sm" onclick="toast('اللعبة قيد التجهيز')">ابدأ الآن</button>
+<button class="btn dark sm" onclick="show('color-challenge'); startColorChallenge()">ابدأ الآن</button>
           <span><i class="fa-solid fa-clock"></i> 4 دقائق</span>
          </div>
         </div>
@@ -1015,7 +1020,7 @@
          <h3>انقر بسرعة</h3>
          <p>تفاعل مع العناصر التي تظهر على الشاشة بأقصى سرعة ممكنة لتعزيز سرعة رد الفعل.</p>
          <div class="gf">
-          <button class="btn dark sm" onclick="toast('اللعبة قيد التجهيز')">ابدأ الآن</button>
+          <button class="btn dark sm" onclick="show('quick-click'); startQuickClick()">ابدأ الآن</button>
           <span><i class="fa-solid fa-clock"></i> 2 دقيقة</span>
          </div>
         </div>
@@ -1053,6 +1058,67 @@
      </div>
     </div>
    </section>
+  <section class="hide" id="memory-game">
+  <div class="memory-container">
+    <button class="btn dark sm" onclick="show('games')">
+      العودة للألعاب
+    </button>
+
+    <h2>لعبة مطابقة الأزواج</h2>
+    <p>اختاري بطاقتين متطابقتين للفوز.</p>
+
+    <div id="memory-board"></div>
+
+    <p>عدد المحاولات: <span id="memory-moves">0</span></p>
+  </div>
+</section>
+<section class="hide" id="find-different">
+  <div class="memory-container">
+    <button class="btn dark sm" onclick="show('games')">
+      العودة للألعاب
+    </button>
+
+    <h2>لعبة اكتشف المختلف</h2>
+    <p>اختاري الشكل المختلف بين الأشكال المعروضة.</p>
+
+    <div id="different-board"></div>
+
+    <p>الجولة: <span id="different-round">1</span> / 10</p>
+    <p>النقاط: <span id="different-score">0</span></p>
+  </div>
+</section>
+
+<section class="hide" id="color-challenge">
+  <div class="memory-container">
+    <button class="btn dark sm" onclick="show('games')">
+      العودة للألعاب
+    </button>
+
+    <h2>تحدي الألوان</h2>
+    <p>اختاري لون الكتابة، مش معنى الكلمة!</p>
+
+    <div id="color-board"></div>
+
+    <p>الجولة: <span id="color-round">1</span> / 10</p>
+    <p>النقاط: <span id="color-score">0</span></p>
+  </div>
+</section>
+
+<section class="hide" id="quick-click">
+  <div class="memory-container">
+    <button class="btn dark sm" onclick="show('games')">
+      العودة للألعاب
+    </button>
+
+    <h2>لعبة انقر بسرعة</h2>
+    <p>اضغطي على الهدف بأسرع ما يمكن لجمع أكبر عدد من النقاط!</p>
+
+    <div id="quick-click-board"></div>
+
+    <p>الجولة: <span id="quick-round">1</span> / 10</p>
+    <p>النقاط: <span id="quick-score">0</span></p>
+  </div>
+</section>
   </main>
   <!-- Toast message -->
   <div class="toast hide" id="toast" role="status">
